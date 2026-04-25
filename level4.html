@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最終碎片 - 水井地標</title>
+    <style>
+        /* 時空流動背景 - 最終章(浪漫粉紫) */
+        @keyframes tunnel-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body { 
+            margin: 0; padding: 20px;
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; 
+            background: linear-gradient(-45deg, #ffafbd, #ffc3a0, #2193b0, #6dd5ed);
+            background-size: 400% 400%;
+            animation: tunnel-flow 15s ease infinite;
+            display: flex; justify-content: center; align-items: flex-start;
+            min-height: 100vh; color: #333;
+        }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px; border-radius: 25px; 
+            box-shadow: 0 0 40px rgba(233, 30, 99, 0.3);
+            max-width: 600px; width: 100%;
+            backdrop-filter: blur(8px); margin-top: 20px;
+            text-align: center;
+        }
+
+        .story-intro { 
+            background: rgba(233, 30, 99, 0.9); 
+            color: white; padding: 20px; border-radius: 15px; 
+            margin-bottom: 25px; text-align: left; 
+            border-left: 8px solid #fce4ec;
+        }
+
+        .lyrics-link {
+            color: #e91e63;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        input { 
+            padding: 15px; width: 280px; border: 2px solid #e91e63; 
+            border-radius: 50px; outline: none; text-align: center; font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        button { 
+            padding: 15px 35px; background: linear-gradient(45deg, #e91e63, #f06292); 
+            color: white; border: none; border-radius: 50px; cursor: pointer; 
+            font-weight: bold; font-size: 1.1em; transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4); }
+
+        /* 歌詞彈出視窗樣式 */
+        #modal {
+            display: none; position: fixed; top: 0; left: 0; 
+            width: 100%; height: 100%; background: rgba(0,0,0,0.7);
+            z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 20px;
+            max-width: 85%; max-height: 80%; overflow-y: auto;
+            text-align: center; line-height: 2;
+        }
+        .modal-content h2 { color: #e91e63; margin-top: 0; }
+        .lyrics-body { font-size: 0.95em; color: #555; }
+
+        .success-box { 
+            background: linear-gradient(135deg, #ff5252, #ff4081); 
+            color: white; padding: 40px; border-radius: 25px; 
+            animation: bounceIn 0.8s ease; font-weight: bold; margin-top: 20px;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="story-intro">
+        <h2>⛲ 最終碎片：回到起點</h2>
+        <p>小帥站在「水井地標」前，這座守護村門口的建築正發出柔和的光。</p>
+        <p>系統音：<i>「這是一場<<那些年>>的回憶考驗。唱出那句能縫合時空裂縫的咒語吧。」</i></p>
+    </div>
+
+    <h1>⛲ 碎片四：水井地標</h1>
+    <p>這裡是水井村的門面，也是所有旅人認識水井的第一印象。</p>
+    
+    <hr style="opacity: 0.3">
+    
+    <h3>🧩 最終挑戰</h3>
+    <p><<那些年>><span class="lyrics-link" onclick="openModal()">完整歌詞</span>
+    
+    <div id="quiz-stage">
+        <input type="text" id="ans" placeholder="填寫歌詞 (7 個字)">
+        <br>
+        <button onclick="check()">重組現實</button>
+    </div>
+
+    <div id="final"></div>
+</div>
+
+<div id="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h2>《那些年》歌詞參考</h2>
+        <div class="lyrics-body">
+            <p>又回到最初的起點</p>
+            <p>記憶中妳青澀的臉<br>我們終於來到了這一天<br>桌墊下的老照片 無數回憶連結<br>今天男孩要赴女孩最後的約</p>
+            <hr style="opacity:0.2">
+            <p>又回到最初的起點 呆呆地站在鏡子前<br>笨拙繫上紅色領帶的結<br>將頭髮梳成大人模樣 穿上一身帥氣西裝<br>等會兒見妳一定比想像美</p>
+            <hr style="opacity:0.2">
+            <p>好想再回到那些年的時光<br>回到教室座位前後 故意討妳溫柔的罵<br>黑板上排列組合 妳捨得解開嗎<br>誰與誰坐他又愛著她</p>
+            <hr style="opacity:0.2">
+            <p>那些年錯過的大雨 那些年錯過的愛情<br>好想擁抱妳 擁抱錯過的勇氣<br>曾經想征服全世界 到最後回首才發現<br>這世界滴滴點點全部都是妳</p>
+            <hr style="opacity:0.2">
+            <p>那些年錯過的大雨 那些年錯過的愛情<br>好想告訴妳 告訴妳我沒有忘記<br>那天晚上滿天星星 平行時空下的約定<br>再一次相遇我會緊緊抱著妳<br>緊緊抱著妳</p>
+            <hr style="opacity:0.2">
+            <p>（...重複副歌...）</p>
+            <p>那些年錯過的大雨 那些年錯過的愛情<br>好想告訴妳 告訴妳我沒有忘記<br>那天晚上滿天星星 平行時空下的約定<br>再一次相遇我會緊緊抱著妳<br>緊緊抱著妳。</p>
+        </div>
+        <button onclick="closeModal()" style="margin-top:20px; background:#ccc; border:none; padding:10px 20px; border-radius:10px; cursor:pointer;">關閉提示</button>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    function check() {
+        const ans = document.getElementById('ans').value.trim();
+        if(ans === "回到最初的起點") {
+            document.getElementById('quiz-stage').style.display = 'none';
+            document.getElementById('final').innerHTML = `
+                <div class="success-box">
+                    <h1>🌈 任務達成！水井村修復成功！</h1>
+                    <p>小帥周圍的數位碎片化作番茄的清香，熟悉的家鄉景致終於完整了。</p>
+                    <div style="background:rgba(255,255,255,0.2); padding:15px; border-radius:10px; margin-top:20px;">
+                        <h3>🎊 恭喜完成水井村闖關活動！ 🎊</h3>
+                        <p>小帥終於回到現實世界了！辛苦你了，守護者！</p>
+                        <p><b>回到我們最初的起點！</b></p>
+		       <p>653雲林縣口湖鄉水井路62號</p>
+
+                    </div>
+                </div>
+            `;
+        } else {
+            alert("❌ 咒語不對喔，再看一次歌詞提示吧！");
+        }
+    }
+</script>
+
+</body>
+</html>
